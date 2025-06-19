@@ -22,3 +22,98 @@ export const users = pgTable('users', {
     createdAt : timestamp("created_at").defaultNow().notNull(),
     updatedAt : timestamp("upadted_at").defaultNow().notNull()
 })
+
+
+export const habits = pgTable("habits", {
+    id : uuid('id').primaryKey().defaultRandom(),
+    userId : uuid("user_id").references(()=>users.id, {
+        onDelete : "cascade"
+    }).notNull(),
+    name: varchar('name', {length:50}).notNull(),
+    description: text('description'),
+    frequency: varchar("frequency", {length: 20}).notNull(),
+    targetCount : integer("target_count").default(1),
+    isActive: boolean('is_active').default(true).notNull(),
+    createdAt : timestamp("created_at").defaultNow().notNull(),
+    updatedAt : timestamp("upadted_at").defaultNow().notNull()
+})
+
+
+export const entries = pgTable("entries", {
+    id: uuid('id').primaryKey().defaultRandom(),
+    habitId: uuid("habit_id").references(()=>habits.id, {
+        onDelete: "cascade"
+    }).notNull(), 
+    completionDate: timestamp("completion_date").defaultNow().notNull(),
+    note: text("note"),
+    createdAt: timestamp("created_at").defaultNow().notNull()
+})
+
+export const tags = pgTable("tags",{
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: varchar("name", {length:50}).notNull().unique(),
+    color: varchar("color", {length:7}).notNull().default("green"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("update    d_at").defaultNow().notNull(),
+
+})
+
+export const habitTags = pgTable("habit_tags", {
+    id :uuid("id").primaryKey().defaultRandom(),
+    habitId: uuid("habit_id").references(()=>habits.id, {
+        onDelete:"cascade"
+    }).notNull(),
+    tagsId : uuid("tags_id").references(()=>tags.id, {
+        onDelete:"cascade"
+    }).notNull(),
+    createdAt: timestamp('created_at').defaultNow().notNull()
+})
+
+export const userRelations = relations(users, ({many})=>{
+    return {
+        habits: many(habits)
+    }
+})
+
+export const habitsRelations = relations(habits, ({one, many})=>({
+    user: one(users, {
+        fields: [habits.userId],
+        references: [users.id]
+    }),
+   entries: many(entries),
+   habitTags: many(habitTags)  
+}))
+
+export const entriesRelations = relations(entries, ({one})=>({
+    habit:one(habits, {
+        fields:[entries.habitId],
+        references:[habits.id]
+    })
+}))
+
+export const habitTagsRelations = relations(habitTags, ({one})=>({
+    tag: one(tags, {
+        fields:[habitTags.tagsId],
+        references: [tags.id]
+    }),
+    habit: one(habits, {
+        fields:[habitTags.habitId],
+        references: [habits.id]
+    })
+}))
+
+export const tagsRelations = relations(tags, ({many})=>({
+    habitTags: many(habitTags)
+}))
+
+// Creating types of the field for the ts
+export type User = typeof users.$inferSelect
+export type Habit = typeof habits.$inferSelect
+export type HabitTag = typeof habitTags.$inferSelect
+export type Tag = typeof tags.$inferSelect
+export type Entry = typeof entries.$inferSelect
+export type NewUser = typeof users.$inferInsert
+
+// Creating schema to validate at the runtime
+export const insertUserSchema = createInsertSchema(users)
+export const selectUserSchema = createSelectSchema(users)
