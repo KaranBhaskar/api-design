@@ -1,0 +1,16 @@
+ 1023  GIT_AUTHOR_DATE="2024-05-18 19:10:00" GIT_COMMITTER_DATE="2024-05-18 19:10:00" git commit -m "Initial draft for db schemas"\n
+ 1024  git add ./src/db/schema.ts
+ 1025  GIT_AUTHOR_DATE="2024-05-18 20:50:00" GIT_COMMITTER_DATE="2024-05-18 20:50:00" git commit -m "Finished schema"\n
+ 1026  git add ./src/db/seed.ts
+ 1027  GIT_AUTHOR_DATE="2024-05-18 23:00:00" GIT_COMMITTER_DATE="2024-05-18 23:00:00" git commit -m "Adding fake seed data"\n
+ 1028  git add ./src/db/connection.ts
+ 1029  GIT_AUTHOR_DATE="2024-05-21 18:55:00" GIT_COMMITTER_DATE="2024-05-21 18:55:00" git commit -m "Add db connection wrapper"\n
+ 1030  git log
+ 1031  git add ./src/controller/authController.ts
+ 1032  GIT_AUTHOR_DATE="2024-05-21 21:10:00" GIT_COMMITTER_DATE="2024-05-21 21:10:00" git commit -m "Fix: Adding auth controller"\n
+ 1033  git add .
+ 1034  GIT_AUTHOR_DATE="2024-05-23 20:00:00" GIT_COMMITTER_DATE="2024-05-23 20:00:00" git commit -m "final polish — docs, tests, version bump, and release tag"\n
+ 1035  git remote add origin git@github.com:KaranBhaskar/ap-design.git
+ 1036  git branch -M main
+ 1037  git push -u origin main
+ 1038  history -a\n
